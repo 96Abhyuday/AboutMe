@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "Projects";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<form action="/Admin/Project" method="post" enctype="multipart/form-data">
+    <h1>Add Project</h1>
+
+    <input type="text" name="ProName" id="projectTitle" placeholder="Project Title" />
+    <textarea id="projectDesc" name="ProDesc" placeholder="Project Description"></textarea>
+    <input type="file" name="Image" placeholder="Upload Project Image" />
+
+
+    <div style="width: 50%; float: left;">
+        <h2 style="text-align:center"><b>Backend</b></h2><br />
+
+        @foreach (var reg in ViewBag.backend)
+        {
+            <div style="display: flex; ">
+                <label for="backend_@reg.SName">@reg.SName</label>
+                <input type="checkbox"
+                       name="BackendSkills"
+                       value="@reg.SName"
+                       id="backend_@reg.SName" />
+                <br />
+            </div>
+        }
+
+    </div>
+
+    <div style="width: 50%; float: left;">
+        <h2 style="text-align:center"><b>Frontend</b></h2><br />
+
+        @foreach (var reg in ViewBag.frontend)
+        {
+            <div style="display:flex;justify-content:space-around;">
+                <label for="frontend_@reg.SName">@reg.SName</label>
+                <input type="checkbox"
+                       name="FrontendSkills"
+                       value="@reg.SName"
+                       id="frontend_@reg.SName" />
+                <br />
+            </div>
+        }
+
+    </div>
+    <button type="submit" style="margin-top:50px;">Add Project</button>
+</form>

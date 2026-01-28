@@ -1,0 +1,74 @@
+﻿@model List<AboutMe.Models.project>
+@{
+    ViewBag.Title = "Projects";
+    Layout = "~/Views/Shared/HomeLayout.cshtml";
+}
+
+<div class="main-content">
+    <section class="content-section">
+        <form action="/Home/Projects">
+            <h2 class="section-title fade-in">My Projects</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: var(--text-muted);"
+               class="fade-in">
+                Here are some of the projects I've worked on using modern web technologies and frameworks.
+            </p>
+
+            <div class="projects-grid">
+                
+               
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var di = Model[i];
+                    var bgClass = (i % 2 == 0) ? "bg-portfolio" : "bg-voting";
+
+                    <div class="project-card fade-in">
+                        <div class="project-image-container fixed-size @bgClass" id="task-image">
+                            <img src="@Url.Content("~/content/Image/" + di.Image)"
+                                 alt="@di.ProName" class="project-image">
+                        </div>
+
+                        <div class="project-info">
+                            <h3>@di.ProName</h3>
+                            <p>@di.ProDesc</p>
+
+                            <div class="project-tech">
+                                @foreach (var s in di.FrontendSkills.Split(','))
+                                {
+                                    <span class="tech-tag">@s</span>
+                                }
+                                @foreach (var s in di.BackendSkills.Split(','))
+                                {
+                                    <span class="tech-tag">@s</span>
+                                }
+                            </div>
+
+                            <div class="project-links">
+                                <a href="https://github.com/abhyuday" class="btn btn-outline">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+            <!-- Call to Action Section -->
+            <div style="text-align: center; margin-top: 4rem;" class="fade-in">
+                <h3 style="color: var(--accent-purple); margin-bottom: 1rem;">Want to See More?</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    I'm constantly working on new projects and improving my skills. Feel free to check out my GitHub for
+                    more code examples and ongoing projects.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn">
+                        <i class="fas fa-paper-plane"></i> Start a Project
+                    </a>
+                    <a href="https://github.com/abhyuday" class="btn btn-outline" target="_blank">
+                        <i class="fab fa-github"></i> View GitHub
+                    </a>
+                </div>
+            </div>
+        </form>
+    </section>
+</div>
+

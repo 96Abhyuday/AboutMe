@@ -1,0 +1,132 @@
+﻿@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/HomeLayout.cshtml";
+}
+
+<!-- Main Content -->
+<div class="main-content">
+    <section class="content-section">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: var(--text-muted);" class="fade-in">
+            I'm always open to discussing new opportunities, creative projects, or just having a chat about technology. Feel free to reach out!
+        </p>
+
+        <div class="contact-grid">
+            <!-- Contact Form -->
+            <div class="contact-form fade-in">
+                <h3 style="color: var(--accent-purple); margin-bottom: 1.5rem; text-align: center;">Send Me a Message</h3>
+                <form action="/Home/contact" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="Name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="Email" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="Phone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="Subject" placeholder="What's this about?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="Message" placeholder="Tell me about your project or question..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>abhyuday9896@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p>+91-9651905569</p>
+                    </div>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Location</h3>
+                        <p>Sultanpur, Uttar Pradesh, India</p>
+                    </div>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>LinkedIn</h3>
+                        <p>linkedin.com/in/abhyuday</p>
+                    </div>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>GitHub</h3>
+                        <p>github.com/96Abhyuday</p>
+                    </div>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Instagram</h3>
+                        <p>abhyuday_singh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info Section -->
+        <div style="max-width: 800px; margin: 4rem auto 0; text-align: center;" class="fade-in">
+            <h3 style="color: var(--accent-purple); margin-bottom: 1rem;">Let's Work Together</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                I'm currently available for freelance work, internships, and full-time opportunities.
+                Whether you have a project in mind or just want to say hello, I'd love to hear from you!
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/Home/projects" class="btn">
+                    <i class="fas fa-briefcase"></i> View My Work
+                </a>
+                <a href="~/content/abhyuday_Singh_Resume.pdf" class="btn btn-outline" download>
+                    <i class="fas fa-download"></i> Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+</div>

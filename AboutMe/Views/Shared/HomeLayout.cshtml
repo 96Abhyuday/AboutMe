@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Abhyuday Singh</title>
+    <link rel="stylesheet" href="~/content/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="header">
+        <div class="nav">
+            <div class="logo">
+                <a href="/Home/index">
+                    <img src="~/content/photo/logoW.jpeg" alt="Abhyuday Singh">
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="menu" id="mainMenu">
+                <li><a href="/Home/index">Home</a></li>
+                <li><a href="/Home/about">About</a></li>
+                <li><a href="/Home/projects">Projects</a></li>
+                <li><a href="/Home/skill">Skills</a></li>
+                <li><a href="/Home/contact">Contact</a></li>
+                <li><a href="/Home/AdminLogin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+    @RenderBody()
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://github.com/96Abhyuday"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:abhyuday9896@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="copyright">© 2024 Abhyuday Singh. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="~/content/JS/premium.js"></script>
+
+
+</body>
+</html>

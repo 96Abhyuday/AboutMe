@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "Professionalskill";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model List<AboutMe.Models.Professional>
+
+<form action="/Admin/Professionalskill" method="post">
+    <!-- Skills -->
+    <h1>Add Professional Skill</h1>
+    <input type="text" id="skillName" name="SName" placeholder="Skill Name">
+    <input type="text" id="skillicon" name="IName" placeholder="Skill icon Name">
+    <button type="submit">Add Skill</button>
+
+    <ul id="skillList"></ul>
+
+</form>
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>SName</th>
+                <th>IName</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="contactTable">
+            @{
+                int Sr = 0;
+                foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@(Sr+1)</td>
+                        <td>@row.SName</td>
+                        <td>@row.IName</td>
+                        <td><a href="/Admin/Deleteprof?id=@row.Id">Delete</a></td>
+                        <td><a href="/Admin/UpdateProf?id=@row.Id">Update</a></td>
+                    </tr>
+                    Sr++;
+                }
+            }
+        </tbody>
+    </table>
+</div>

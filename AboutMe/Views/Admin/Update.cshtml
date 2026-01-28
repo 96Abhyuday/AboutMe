@@ -1,0 +1,17 @@
+﻿@model AboutMe.Models.project
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<form action="/Admin/Update" method="post" enctype="multipart/form-data">
+    <h1>Add Project</h1>
+
+    <input type="hidden" name="ProId" value="@Model.ProId" />
+    <input type="text" name="ProName" placeholder="Project Title" value="@Model.ProName" />
+    <textarea id="projectDesc" name="ProDesc" placeholder="Project Description">@Model.ProDesc</textarea>
+    <label for="Profile" class="form-label">Old Profile</label>
+    <img src="~/Content/Image/@Model.Image" style="height:100px;width:100px" />
+    <input type="file" name="Image" placeholder="Upload Project Image" />
+    <button type="submit" style="margin-top:50px;">Update Project</button>
+</form>

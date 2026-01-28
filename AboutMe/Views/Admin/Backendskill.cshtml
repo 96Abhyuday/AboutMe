@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Backendskill";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model List<AboutMe.Models.backend>
+<form action="/Admin/Backendskill" method="post">
+    <!-- Skills -->
+    <h1>Add Backend Skill</h1>
+    <input type="text" id="skillName" name="SName" placeholder="Skill Name">
+    <input type="text" id="skillicon" name="IName" placeholder="Skill icon Name">
+    <button type="submit">Add Skill</button>
+
+    <ul id="skillList"></ul>
+
+</form>
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>SName</th>
+                <th>IName</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="contactTable">
+            @{
+                int Sr = 0;
+                foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@(Sr+1)</td>
+                        <td>@row.SName</td>
+                        <td>@row.IName</td>
+                        <td><a href="/Admin/Deleteback?id=@row.Id">Delete</a></td>
+                        <td><a href="/Admin/UpdateBack?id=@row.Id">Update</a></td>
+                    </tr>
+                    Sr++;
+                }
+            }
+
+
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,68 @@
+﻿@model AboutMe.Models.SkillViewModel
+@{
+    ViewBag.Title = "Skill";
+    Layout = "~/Views/Shared/HomeLayout.cshtml";
+}
+
+<section class="content-section">
+    <h2 class="section-title fade-in">My Skills</h2>
+    <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: var(--text-muted);" class="fade-in">
+        Here are some of the technical skills and tools I work with to create amazing web experiences.
+    </p>
+
+    <div class="skills-container">
+        <div class="skill-card fade-in">
+            <h3>Frontend Development</h3>
+            <ul>
+
+                @{
+                    foreach (var row in Model.Frontendskills)
+                    {
+                        <li><i class="@row.IName"></i> @row.SName</li>
+                    }
+                }
+
+            </ul>
+        </div>
+
+        <div class="skill-card fade-in">
+            <h3>Backend Development</h3>
+            <ul>
+                @{
+                    foreach (var ro in Model.Backendskills)
+                    {
+                        <li><i class="@ro.IName"></i> @ro.SName</li>
+                    }
+                }
+
+            </ul>
+        </div>
+
+        <div class="skill-card fade-in">
+            <h3>Development Tools</h3>
+            <ul>
+                @{
+                    foreach (var ro in Model.DevelopmentTools)
+                    {
+                        <li><i class="@ro.IName"></i> @ro.SName</li>
+                    }
+                }
+
+            </ul>
+        </div>
+
+        <div class="skill-card fade-in">
+            <h3>Professional Skills</h3>
+            <ul>
+                @{
+                    foreach (var ro in Model.Professionalskill)
+                    {
+                        <li><i class="@ro.IName"></i> @ro.SName</li>
+                    }
+                }
+
+            </ul>
+        </div>
+    </div>
+</section>
+

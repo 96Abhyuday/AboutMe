@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "AdminIndex";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model List<AboutMe.Models.Contact>
+
+<!-- Main Content -->
+<form action="/Admin/AdminIndex" method="post">
+    <main class="content">
+
+        <!-- Contacts -->
+        <section id="contacts" class="section active">
+            <h1>Contact List</h1>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactTable">
+                        @{
+                            int Sr = 0;
+                            foreach (var row in Model)
+                            {
+                                <tr>
+                                    <td>@(Sr+1)</td>
+                                    <td>@row.Name</td>
+                                    <td>@row.Email</td>
+                                    <td>@row.Phone</td>
+                                    <td>@row.Subject</td>
+                                    <td>@row.Message</td>
+                                    <td><a href="/Admin/Deletecon?id=@row.id">Delete</a></td>
+                                </tr>
+                                Sr++;
+                            }
+                        }
+
+
+                    </tbody>
+                </table>
+             </div>
+         </section>
+    </main>
+</form>

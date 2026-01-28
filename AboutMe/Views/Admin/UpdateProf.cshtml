@@ -1,0 +1,16 @@
+﻿@model AboutMe.Models.Professional
+@{
+    ViewBag.Title = "UpdateProf";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<form action="/Admin/UpdateProf" method="post">
+    <h1>Update Professional Skill</h1>
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="text" name="SName" placeholder="Project Title" value="@Model.SName" />
+    <input type="text" name="IName" placeholder="Project Title" value="@Model.IName" />
+    <button type="submit" style="margin-top:50px;">Update</button>
+</form>
+
+

@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/content/adminstyle.css">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid d-flex">
+            <button class="btn btn-outline-light" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#adminSidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <span class="navbar-brand mb-0 h1">Admin Dashboard</span>
+        </div>
+    </nav>
+
+
+    <!-- Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start text-bg-dark"
+         tabindex="-1"
+         id="adminSidebar">
+
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Admin Panel</h5>
+            <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="nav flex-column mb-3">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/Admin/AdminIndex">
+                        <i class="fa-solid fa-envelope me-2"></i> Contacts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/Admin/Project">
+                        <i class="fa-solid fa-folder-open me-2"></i> Projects
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/Admin/ProjectList">
+                        <i class="fa-solid fa-rocket me-2"></i> Project List
+                    </a>
+                </li>
+            </ul>
+
+
+            <!-- Skill Dropdown -->
+            <div class="dropdown w-100">
+                <button class="btn btn-secondary dropdown-toggle w-100"
+                        type="button"
+                        data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-gears me-2"></i> Skills
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-dark w-100 p-2">
+                    <li>
+                        <a class="dropdown-item" href="/Admin/Frontendskill">
+                            <i class="fa-solid fa-code me-2"></i> Frontend Skill
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/Admin/Backendskill">
+                            <i class="fa-solid fa-database me-2"></i> Backend Skill
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/Admin/DevelopmentTool">
+                            <i class="fa-solid fa-screwdriver-wrench me-2"></i> Development Tool
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/Admin/Professionalskill">
+                            <i class="fa-solid fa-users-gear me-2"></i> Professional Skill
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+            <ul class="nav flex-column mb-3">
+                <li class="nav-item bg-danger">
+                    <a class="nav-link text-white" href="/Admin/Logout">
+                        <i class="fa-solid fa-folder-open me-2"></i> Logout
+                    </a>
+                </li>
+            </ul>
+            
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

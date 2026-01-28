@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "ProjectList";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@model List<AboutMe.Models.project>
+
+<!-- Main Content -->
+<form action="/Admin/ProjectList" method="post">
+    <main class="content">
+
+        <!-- Contacts -->
+        <section id="contacts" class="section active">
+            <h1>Contact List</h1>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Project Name</th>
+                            <th>Project Description</th>
+                            <th>Project Logo</th>
+                            <th>Frontend Skill</th>
+                            <th>Backend Skill</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int Sr = 0;
+                            foreach (var row in Model)
+                            {
+                                <tr>
+                                    <td>@(Sr+1)</td>
+                                    <td>@row.ProName</td>
+                                    <td>@row.ProDesc</td>
+                                    <td><a href="~/content/Image/@row.Image"><img src="~/Content/Image/@row.Image" alt="@row.Image" style="width:50px;height:50px;border-radius:10px;" /></a></td>
+                                    <td>@row.FrontendSkills</td>
+                                    <td>@row.BackendSkills</td>
+                                    <td><a href="/Admin/Deleteproj?id=@row.ProId">Delete</a></td>
+                                    <td><a href="/Admin/Update?id=@row.ProId">Update</a></td>
+                                </tr>
+                                Sr++;
+                            }
+                        }
+
+
+                    </tbody>
+                </table>
+                </div>
+</section>
+    </main>
+</form>
+
